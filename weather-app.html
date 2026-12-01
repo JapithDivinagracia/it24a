@@ -11,7 +11,7 @@
     <div id="WeatherResult"></div>
 </body>
 <script>
-    const apiKey = "55d3cd18cba87778a0138f04f4f726be";
+    
 
     async function getWeather(){
         const city = prompt("Enter a city name");
@@ -20,7 +20,7 @@
             alert("No city entered");
             return;
 
-        }
+        }const apiKey = "55d3cd18cba87778a0138f04f4f726be";
         //api call
         const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
 
