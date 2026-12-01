@@ -6,20 +6,19 @@
 <title>Weather Forecast Application</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-body { font-family: Arial; margin: 20px; }
-.container, .forecast-container { display: flex; gap: 15px; flex-wrap: wrap; }
-#map { height: 500px; flex: 1; min-width: 300px; }
-.weather-info { flex: 1; min-width: 250px; }
-.forecast-card { flex: 1; min-width: 150px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; text-align: center; }
-.forecast-card img { width: 80px; }
-button { padding: 10px 15px; margin: 5px; cursor: pointer; }
-.popup-weather { text-align: center; }
-.popup-weather img { width: 60px; }
-@media (max-width: 700px) {
+    body { font-family: Arial; margin: 20px; }
+    .container, .forecast-container { display: flex; gap: 15px; flex-wrap: wrap; }
+    #map { height: 500px; flex: 1; min-width: 300px; }
+    .weather-info { flex: 1; min-width: 250px; }
+    .forecast-card { flex: 1; min-width: 150px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; text-align: center; }
+    .forecast-card img { width: 80px; }
+    button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+    .popup-weather { text-align: center; }
+    .popup-weather img { width: 60px; }
+    @media (max-width: 700px) {
     .container { flex-direction: column; }
     #map { height: 400px; flex: none; }
 }
-</style>
 </style>
 </head>
 <body>
@@ -42,10 +41,13 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
 <hr>
 <div id="forecastResult"></div>
 
+<hr>
+<div id="forecastResult"></div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 
-const apiKey = "55d3cd18cba87778a0138f04f4f726be";
+const apiKey = "36d08210ad62ad65a5a307f502fcfee4";
 
 // Initialize Map
 
@@ -84,13 +86,15 @@ async function getWeather() {
 
     } catch (error) {
         alert(error.message);
+    }
 
-        // Map Click
+    // Map Click
 
-map.on('click', e => {
-    getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
-});
-      // Get Current Weather and Forecast
+    map.on('click', e => {
+        getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
+    });
+
+    // Get Current Weather and Forecast
 
 async function getWeatherByCoordinates(lat, lon) {
     document.getElementById("locationResult").innerHTML = "Loading weather...";
@@ -139,7 +143,10 @@ async function getWeatherByCoordinates(lat, lon) {
         `).openPopup();
 
         map.flyTo([lat, lon], 15);
-         const forecastResponse = await fetch(`${url}forecast?${params}`);
+
+        // Five-Day Forecast
+
+        const forecastResponse = await fetch(`${url}forecast?${params}`);
         if (!forecastResponse.ok) throw new Error("Unable to retrieve forecast.");
 
         const forecastData = await forecastResponse.json();
@@ -163,11 +170,9 @@ async function getWeatherByCoordinates(lat, lon) {
     } catch (error) {
         document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
         alert(error.message);
+        }
     }
 }
-    }
-}
-
 
 </script>
 
